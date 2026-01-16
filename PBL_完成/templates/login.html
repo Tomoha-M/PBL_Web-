@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ログイン</title>
+</head>
+<body>
+
+<div style="width: 400px; margin: 0 auto; text-align: center;">
+    
+    <h1 class="title">アニメ検索数ランキング</h1>
+
+    <style>
+    .title {
+        border-bottom: 10px solid blue;  /* 青色の横線 */
+        padding-bottom: 8px;            /* 文字と線の間隔 */
+        width: 100%;
+    }
+    </style>
+    <h2>ログイン</h2>
+
+    <div style="text-align: right;">
+        <a href="register">新規登録へ</a>
+    </div>
+
+    <h3 style="color:red;">{{ msg|safe }}</h3>
+
+    <table align="center"> 
+        <form method="POST" action="login"> 
+            <tr><td align="right">メールアドレス</td><td><input type="email" name="email"></td></tr> 
+            <tr><td align="right">パスワード</td><td><input type="password" name="passwd"></td></tr> 
+            <tr><td align="right" colspan="2"><input type="submit" value="ログイン"></td></tr> 
+        </form> 
+    </table>
+
+</div>
+
+</body>
+</html>

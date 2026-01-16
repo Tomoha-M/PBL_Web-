@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>マイページ</title>
+    <style>
+        .title {
+            border-bottom: 10px solid blue;
+            padding-bottom: 8px;
+            width: 100%;
+        }
+
+        table.fav-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table.fav-table th,
+        table.fav-table td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: center;
+        }
+
+        table.fav-table th {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+<div style="width: 400px; margin: 0 auto; text-align: center;">
+    <h1 class="title">アニメ検索数ランキング</h1>
+
+    <h2>{{ name }} さんのマイページ</h2>
+    <a href="/index">ランキングへ</a> | <a href="logout">ログアウト</a>
+
+    <h3 style="color:red;">お気に入り（{{ fav|length }}件）</h3>
+
+    {% if fav %}
+    <table class="fav-table">
+        <tr>
+            <th>作品名</th>
+            <th>お気に入り削除</th>
+        </tr>
+        {% for f in fav %}
+        <tr>
+            <td>{{ f }}</td>
+            <td>
+                <form method="POST" action="delete" style="margin:0;">
+                    <input type="hidden" name="title" value="{{ f }}">
+                    <input type="submit" value="削除">
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>まだお気に入りはありません</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

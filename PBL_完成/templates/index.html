@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>アニメ検索数ランキング</title>
+</head>
+<body>
+
+<div style="width: 400px; margin: 0 auto; text-align: center;">
+  <h1 class="title">アニメ検索数ランキング</h1>
+
+    <style>
+    .title {
+        border-bottom: 10px solid blue;  /* 青色の横線 */
+        padding-bottom: 8px;            /* 文字と線の間隔 */
+        width: 100%;
+    }
+    </style>
+
+  {% if session.user_id %}
+    <a href="mypage">マイページ</a> |
+    <a href="logout">ログアウト</a>
+  {% else %}
+    <a href="login">ログイン</a> |
+    <a href="register">新規登録</a>
+  {% endif %}
+
+  {% if ranking|length == 0 %}
+    <p>ランキングを取得できませんでした</p>
+  {% else %}
+
+  <table border="1">
+  <tr>
+    <th>順位</th><th>作品名</th><th>検索指数</th><th>お気に入り</th>
+  </tr>
+
+  {% for a in ranking %}
+
+  {% if loop.index == 1 %}
+  <tr style="background-color: gold;">
+  {% elif loop.index == 2 %}
+  <tr style="background-color: silver;">
+  {% elif loop.index == 3 %}
+  <tr style="background-color: #cd7f32;">
+  {% else %}
+  <tr>
+  {% endif %}
+
+    <td>{{ loop.index }}</td>
+    <td>{{ a.title }}</td>
+    <td>{{ a.score }}</td>
+    <td>
+      {% if session.user_id %}
+        {% if a.title in fav_titles %}
+        登録済み
+        {% else %}
+          <form method="POST" action="favorite">
+            <input type="hidden" name="title" value="{{ a.title }}">
+            <input type="submit" value="❤追加" style="color:red;">
+          </form>
+        {% endif %}
+      {% else %}
+        ログイン後に追加可能
+      {% endif %}
+    </td>
+  </tr>
+
+  {% endfor %}
+  </table>
+
+  {% endif %}
+
+</div>
+
+</body>
+</html>
